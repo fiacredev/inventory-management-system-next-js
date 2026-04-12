@@ -1,13 +1,12 @@
 import Sidebar from "@/components/sidebar";
 import { prisma } from "@/lib/prisma";
-import { getCurrentUser } from "@/lib/auth"
+import { getEffectiveUserId } from "@/lib/getEffectiveUserId";
 import { TrendingUp } from "lucide-react";
 import ProductsChart from "@/components/products-chart";
 
 export default async function DashboardPage() {
 
-    const user = await getCurrentUser();
-    const userId = user.id;
+    const userId = await getEffectiveUserId();
 
     const totoalProducts = await prisma.product.count({ where: {userId}}); 
 

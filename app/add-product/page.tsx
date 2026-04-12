@@ -1,10 +1,8 @@
 import { createProduct } from "@/actions/product";
 import Sidebar from "@/components/sidebar";
-import { getCurrentUser } from "@/lib/auth";
 import Link from "next/link";
 
 export default async function addProductPage(){
-    const user = await getCurrentUser();
     return (
         <div className="min-h-screen bg-gray-50">
             <Sidebar currentPath="/add-product" />

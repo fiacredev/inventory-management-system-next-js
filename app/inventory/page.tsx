@@ -1,5 +1,5 @@
 import Sidebar from "@/components/sidebar";
-import { getCurrentUser } from "@/lib/auth"
+import { getEffectiveUserId } from "@/lib/getEffectiveUserId";
 import { deleteProduct } from "@/actions/product";
 import {prisma} from "@/lib/prisma";
 import Pagination from "@/components/pagination";
@@ -8,8 +8,7 @@ export default async function InventoryPage({searchParams,}:{
     searchParams: Promise<{q?: string; page?: string }>;
 }) {
 
-    const user = await getCurrentUser();
-    const userId = user.id;
+    const userId = await getEffectiveUserId();
     const params = await searchParams;
     const q = (params.q ?? "").trim();  
     const page = Math.max( 1, Number(params.page ?? 1)); 
