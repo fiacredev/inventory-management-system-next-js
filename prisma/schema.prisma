@@ -29,3 +29,14 @@ model Product {
   @@index([createdAt])
 
 }
+
+model AuthorizedUser {
+  id        String   @id @default(cuid())
+
+  userId    String   @unique   // 👈 THIS replaces ownerId
+  email     String?
+
+  role      String   @default("user")
+
+  createdAt DateTime @default(now())
+}
